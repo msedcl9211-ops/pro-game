@@ -133,3 +133,6 @@ A GitHub Actions workflow has been added to publish this branch as a playable st
 **One-time repository setting required:** open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. Then open **Actions → Deploy game to GitHub Pages** and run the workflow (or push another commit to this branch to trigger it). After the deployment succeeds, GitHub will show the exact public URL in the workflow's deployment environment.
 
 The expected project URL format is `https://msedcl9211-ops.github.io/pro-game/`, but do not treat it as live until the Pages deployment succeeds. This preview deploys the `chatgpt/crazygames-polish` branch; it does not merge changes into `main`.
+
+
+The Pages workflow runs automatically when this preview branch receives a commit.
