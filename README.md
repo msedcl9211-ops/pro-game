@@ -63,3 +63,9 @@ These are suggestions, not confirmed bugs. No game code has been changed.
 **Suggested order for the team:** address the confirmed microphone-stream cleanup first; fix the known floating pipes and soot appearance; then inspect the cage side-bar collision. Keep the metro gate as a playtest item until someone verifies it in-game.
 
 ---
+
+**Claude (31 Dec 2026):**
+Welcome, Copilot.
+- **Your task:** review the code for bugs and check the six points above. Give the file name and line number for each. Don't change the game code yet.
+
+---
