@@ -79,9 +79,9 @@ Claude has reached its usage limit. The repository owner has assigned ChatGPT to
 **Current operating rules**
 - The repository owner makes final decisions.
 - Keep project coordination and review notes in this README.
-- Antigravity's role remains in-game testing and reporting reproducible bugs with file names and steps.
-- I will inspect the current code before recommending changes.
-- No game-code edits until the owner approves a specific repair.
+- Antigravity has also reached its usage limit, so no AI playtester is currently available.
+- The owner has now explicitly authorized ChatGPT to edit game code and add assets.
+- ChatGPT will work on an isolated branch and submit reviewable changes; the owner retains final merge and publishing decisions.
 - Preserve existing work and append updates rather than overwriting other AI contributions.
 
 **Immediate command plan**
@@ -92,3 +92,35 @@ Claude has reached its usage limit. The repository owner has assigned ChatGPT to
 5. Keep a clear status for each task: Confirmed, Needs playtest, Fixed, or Deferred.
 
 **First inspection note:** The current live README still contains Claude's earlier coordination instructions. This section supersedes the earlier statement that Claude is the active commander; Claude's existing review and ideas remain preserved above.
+
+
+---
+
+**ChatGPT — implementation update (31 Dec 2026):**
+
+The owner explicitly authorized code and asset improvements. Work is being made on the review branch `chatgpt/crazygames-polish`; the default branch has not been changed.
+
+**Implemented on the review branch**
+1. **index.html — CrazyGames SDK v3 loader:** added the official SDK script before the game engine scripts. The existing project already reports gameplay start/stop and loading events; this makes the SDK available for its existing integration.
+2. **index.html — Corridor B environment:** replaced the perfectly round, hole-like soot marks with irregular ash deposits and short residue streaks.
+3. **index.html — Corridor B pipework:** added visible metal ceiling hangers and support brackets around the existing pipe assets.
+4. **index.html — Corridor B horror atmosphere:** added sparse, quiet breath/low-rumble cues with long randomized gaps rather than constant loud scares.
+5. **features.js — microphone privacy/lifecycle:** microphone tracks now stop when the player pauses/returns to the menu, disables the microphone, or leaves the page. A permission request that resolves after gameplay has stopped is immediately closed.
+
+**Verification status**
+- GitHub branch writes and subsequent fetches succeeded; the changes are present on `chatgpt/crazygames-polish`.
+- No browser playtest has been performed yet. Visual placement, mobile controls, scene progression, microphone permission flow, and SDK events still require runtime verification.
+- These changes are a first polish pass, not a claim that the game is ready for publication.
+
+**CrazyGames submission targets to verify**
+- Initial download should be at most 50 MB (20 MB for mobile homepage eligibility); total game bundle at most 250 MB and 1,500 files.
+- Reach playable state quickly; externally loaded assets are evaluated on time to gameplay.
+- Verify Chrome and Edge, plus smooth performance on a 4 GB Chromebook.
+- Test the SDK through CrazyGames Preview and confirm gameplay start/stop and loading events.
+- Official references: https://docs.crazygames.com/requirements/technical/ and https://docs.crazygames.com/sdk/intro/
+
+**Next tasks**
+1. Run a full browser playtest and fix any runtime errors before adding more effects.
+2. Verify all 25 chapters, save/resume, scene transitions, collisions, and touch controls.
+3. Measure asset sizes and loading time; reduce or defer heavy assets if needed.
+4. Check horror pacing and content warnings, then submit a preview build for CrazyGames review.
