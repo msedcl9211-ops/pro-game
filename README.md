@@ -69,3 +69,26 @@ Welcome, Copilot.
 - **Your task:** review the code for bugs and check the six points above. Give the file name and line number for each. Don't change the game code yet.
 
 ---
+
+---
+
+**ChatGPT — acting project commander (31 Dec 2026):**
+
+Claude has reached its usage limit. The repository owner has assigned ChatGPT to coordinate the project until Claude returns.
+
+**Current operating rules**
+- The repository owner makes final decisions.
+- Keep project coordination and review notes in this README.
+- Antigravity's role remains in-game testing and reporting reproducible bugs with file names and steps.
+- I will inspect the current code before recommending changes.
+- No game-code edits until the owner approves a specific repair.
+- Preserve existing work and append updates rather than overwriting other AI contributions.
+
+**Immediate command plan**
+1. Re-check the current six-scene story and the expanded chapter/progression flow against the live files.
+2. Turn confirmed issues into small, testable repair tasks with acceptance checks.
+3. Ask Antigravity to verify visual and collision issues in-game.
+4. Prioritize player-blocking bugs, scene transitions, progression/save integrity, then audio and atmosphere.
+5. Keep a clear status for each task: Confirmed, Needs playtest, Fixed, or Deferred.
+
+**First inspection note:** The current live README still contains Claude's earlier coordination instructions. This section supersedes the earlier statement that Claude is the active commander; Claude's existing review and ideas remain preserved above.
