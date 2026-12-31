@@ -184,13 +184,27 @@ function makeHands(){
 let lastSub='';
 function speak(text,who){if(!OPT.voice||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(text.replace(/\*/g,''));u.lang='en-US';u.volume=OPT.vol;
   u.rate=who&&/ENTITY/.test(who)?.7:.95;u.pitch=who&&/ENTITY|FOG/.test(who)?.3:.9;try{speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
-let micOn=false,analyser=null;
+let micOn=false,analyser=null,micStream=null,micSource=null;
+function stopMic(){
+  if(micStream){micStream.getTracks().forEach(track=>track.stop());micStream=null;}
+  if(micSource){micSource.disconnect();micSource=null;}
+  analyser=null;micOn=false;G.mic=0;
+}
 function startMic(){
-  if(micOn||!OPT.mic||!AC)return;micOn=true;
-  if(!navigator.mediaDevices){OPT.mic=false;return;}
-  navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{analyser=AC.createAnalyser();analyser.fftSize=512;AC.createMediaStreamSource(s).connect(analyser);})
+  if(micOn||!OPT.mic||!AC)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){OPT.mic=false;return;}
+  micOn=true;
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
+    .then(s=>{
+      // Permission may resolve after the player has left gameplay or disabled the feature.
+      if(!OPT.mic||!running){s.getTracks().forEach(track=>track.stop());micOn=false;return;}
+      micStream=s;analyser=AC.createAnalyser();analyser.fftSize=512;
+      micSource=AC.createMediaStreamSource(s);micSource.connect(analyser);
+      s.getAudioTracks().forEach(track=>track.addEventListener('ended',stopMic,{once:true}));
+    })
     .catch(()=>{OPT.mic=false;micOn=false;say('','The microphone is not available here.',3);});
 }
+addEventListener('pagehide',stopMic);
 const micData=new Uint8Array(512);
 function micLevel(){if(!analyser||!OPT.mic)return 0;analyser.getByteTimeDomainData(micData);let s=0;for(const v of micData)s+=((v-128)/128)**2;return Math.sqrt(s/512);}
 
@@ -379,6 +393,7 @@ step=function(dt){
 };
 const baseTurn=turn;turn=(dx,dy,s)=>baseTurn(dx,dy,s*OPT.sens);
 const basePlay=play;play=i=>{basePlay(i);applyOpt();startMic();};
+const baseMenu=menu;menu=()=>{stopMic();baseMenu();};
 function applyOpt(){renderer.toneMappingExposure=+OPT.bright;if(master)master.gain.value=+OPT.vol;store.set('opt',OPT);}
 
 /* ---------- settings menu, touch buttons, key help ---------- */
@@ -390,7 +405,7 @@ const setEl=el('set','panel',`<h3>Settings</h3>
 <label>Computer voices<input id="o-voice" type="checkbox"></label>
 <label>Microphone: it can hear you<input id="o-mic" type="checkbox"></label>
 <button id="o-done">Done</button>`);
-for(const k of['diff','bright','vol','sens','voice','mic']){const i=$('o-'+k),b=i.type==='checkbox';b?i.checked=OPT[k]:i.value=OPT[k];i.oninput=()=>{OPT[k]=b?i.checked:+i.value;applyOpt();};}
+for(const k of['diff','bright','vol','sens','voice','mic']){const i=$('o-'+k),b=i.type==='checkbox';b?i.checked=OPT[k]:i.value=OPT[k];i.oninput=()=>{OPT[k]=b?i.checked:+i.value;if(k==='mic'){if(OPT.mic&&running)startMic();else if(!OPT.mic)stopMic();}applyOpt();};}
 $('o-done').onclick=()=>setEl.style.display='none';
 const sb=document.createElement('button');sb.textContent='Settings';sb.onclick=()=>setEl.style.display='block';$('resume').after(sb);
 $('keys').textContent='WASD move · Mouse look · E use/hide · F light · V camera · N night vision · T scanner · I journal · G flare · Shift sprint · C crouch · Space hold breath · Q filter · M music · Esc menu';
