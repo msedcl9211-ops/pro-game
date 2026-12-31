@@ -3,6 +3,7 @@ name: Deploy game to GitHub Pages
 on:
   push:
     branches:
+      - main
       - chatgpt/crazygames-polish
   workflow_dispatch:
 
