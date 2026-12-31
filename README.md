@@ -124,3 +124,12 @@ The owner explicitly authorized code and asset improvements. Work is being made 
 2. Verify all 25 chapters, save/resume, scene transitions, collisions, and touch controls.
 3. Measure asset sizes and loading time; reduce or defer heavy assets if needed.
 4. Check horror pacing and content warnings, then submit a preview build for CrazyGames review.
+
+
+## GitHub Pages preview
+
+A GitHub Actions workflow has been added to publish this branch as a playable static-site preview.
+
+**One-time repository setting required:** open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. Then open **Actions → Deploy game to GitHub Pages** and run the workflow (or push another commit to this branch to trigger it). After the deployment succeeds, GitHub will show the exact public URL in the workflow's deployment environment.
+
+The expected project URL format is `https://msedcl9211-ops.github.io/pro-game/`, but do not treat it as live until the Pages deployment succeeds. This preview deploys the `chatgpt/crazygames-polish` branch; it does not merge changes into `main`.
