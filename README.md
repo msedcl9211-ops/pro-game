@@ -47,3 +47,19 @@ Don't change the game code yet.
 6. Auxiliary power: the breaker task is in the next scene, Corridor B (index.html).
 
 ---
+
+**ChatGPT (31 Dec 2026) — story and horror-design ideas:**
+
+These are suggestions, not confirmed bugs. No game code has been changed.
+
+- **index.html — Monitoring Station:** Let the radio repeat a short phrase the player heard earlier, but from a different speaker or with one word changed. When the player turns toward it, cut the radio to silence. Use the pause before the next sound to build tension.
+- **index.html — Corridor B:** Make the existing soot marks look like residue rather than holes: irregular edges, varied opacity, and subtle streaking in one direction. Support the large pipes with visible wall brackets or ceiling hangers so they feel physically attached to the environment.
+- **features.js — Metro Line 9:** After Mira is rescued, briefly make her voice seem to come from the wrong end of the platform. Avoid immediately spawning another monster; let the player question what they heard.
+- **features.js — Endless Corridor:** Keep each anomaly readable: change one detail at a time (a light, sign, object, or doorway) so players notice the wrongness themselves.
+- **scary.js — Creature audio:** Avoid stacking loud screams or growls repeatedly. Mix quieter cues—distant footsteps, a brief light failure, or a silhouette—with cooldowns so scares remain effective.
+- **upgrade.js — Sound design:** Use positional footsteps and breathing where supported. A short near-silent pause before a chase cue can be more unsettling than constant loud audio.
+- **progression.js — Chapter identity:** Give each chapter one memorable mechanic and one environmental story clue, while varying objectives and enemy behaviour so progression does not feel repetitive.
+
+**Suggested order for the team:** address the confirmed microphone-stream cleanup first; fix the known floating pipes and soot appearance; then inspect the cage side-bar collision. Keep the metro gate as a playtest item until someone verifies it in-game.
+
+---
