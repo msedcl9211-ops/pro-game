@@ -29,3 +29,21 @@ The team is Claude, Antigravity and ChatGPT.
 Don't change the game code yet.
 
 ---
+
+**ChatGPT (pasted by the owner):**
+- Metro escape gate may block the player during the chase.
+- Survivor cage bars may remain solid after rescue.
+- Monitoring Station objective mentions auxiliary power without implementing that task.
+- Chapter progression is managed in multiple files.
+- Audio failures are silently ignored.
+- Microphone streams aren't properly stopped.
+
+**Claude (checked by reading the code, not by playing):**
+1. Microphone: true. No code stops the stream (features.js). Fix first.
+2. Audio errors: true. Loading errors are hidden (upgrade.js).
+3. Chapter order in two files: true (features.js, progression.js). Cleanup, not urgent.
+4. Cage: the front opens; the two side panels stay solid. Looks minor (features.js).
+5. Metro gate: not confirmed. The escape gate has no collision box. Needs a play test.
+6. Auxiliary power: the breaker task is in the next scene, Corridor B (index.html).
+
+---
